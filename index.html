@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MICCI The Shop Empire — Accesorios de Viaje de Lujo y Personalización</title>
+    <meta
+      name="description"
+      content="Explora MICCI The Shop Empire: accesorios de viaje de lujo, porta pasaportes, equipaje de cabina y grabado artesanal de iniciales bajo pedido."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MICCI The Shop Empire" />
+    <meta property="og:title" content="MICCI The Shop Empire — Accesorios de Viaje de Lujo" />
+    <meta
+      property="og:description"
+      content="Accesorios de viaje de lujo y personalización artesanal con grabado térmico y láser. Explora la colección MICCI."
+    />
+    <meta property="og:image" content="/images/logo-micci.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MICCI The Shop Empire — Accesorios de Viaje de Lujo" />
+    <meta
+      name="twitter:description"
+      content="Accesorios de viaje de lujo y personalización artesanal con grabado térmico y láser."
+    />
+
+    <!-- Google Fonts para las 4 combinaciones tipográficas configurables -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="application/ld+json" id="micci-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "MICCI The Shop Empire",
+        "description": "Accesorios de viaje de lujo y artículos personalizados."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+    <!-- Cabecera: Contrato estricto de 3 zonas en una sola fila -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#section-hero" class="brand-link" aria-label="MICCI The Shop Empire Inicio">
+          <span class="brand-logo-wrap">
+            <img
+              id="brand-logo-img"
+              src="/images/logo-micci.jpg"
+              alt="MICCI The Shop Empire"
+              class="brand-logo-img"
+              width="140"
+              height="44"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#section-hero" class="nav-link">Inicio</a>
+          <a href="#section-catalog" class="nav-link">Colección</a>
+          <a href="#section-atelier" class="nav-link">Productos</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="open-account-btn"
+            class="account-trigger"
+            aria-haspopup="dialog"
+            aria-controls="account-modal-overlay"
+          >
+            <span id="header-account-label">Iniciar sesión</span>
+          </button>
+
+          <button
+            type="button"
+            id="open-cart-btn"
+            class="bag-trigger"
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <span>Bolsa</span>
+            <span aria-hidden="true">·</span>
+            <span id="header-bag-count" class="bag-count tabular">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Menú móvil" hidden>
+        <div class="mobile-nav-list">
+          <a href="#section-hero" class="mobile-nav-link">Inicio</a>
+          <a href="#section-catalog" class="mobile-nav-link">Colección</a>
+          <a href="#section-atelier" class="mobile-nav-link">Productos</a>
+          <button type="button" id="mobile-account-btn" class="mobile-nav-link mobile-nav-action-btn">
+            Iniciar sesión
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div id="offline-banner" class="container" style="padding-top: 12px" hidden>
+      <div class="status-banner status-banner--warning" role="status">
+        No se pudo conectar con el servidor en este momento. Mostrando catálogo referencial de solo lectura; el envío de pedidos requiere conexión activa.
+      </div>
+    </div>
+
+    <main id="main-content" class="store-sections">
+      <!-- Sección 1: Portada Editorial (Hero) -->
+      <section id="section-hero" data-section="hero" class="hero-section" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p id="hero-eyebrow" class="editorial-eyebrow">Colección de Viaje &amp; Personalización</p>
+            <h1 id="hero-title" class="hero-title">
+              El arte de viajar con piezas hechas a tu medida
+            </h1>
+            <p id="hero-description" class="hero-description">
+              Accesorios de viaje concebidos con estética sobria, acabado minucioso y personalización por encargo para acompañarte en cada destino.
+            </p>
+            <div class="hero-actions">
+              <a href="#section-catalog" id="hero-cta" class="btn btn-primary">Explorar Colección</a>
+            </div>
+            <p id="hero-commercial-note" class="hero-commercial-note">
+              Envío de cortesía desde RD$ 5,000.00 · Grabado personalizado disponible
+            </p>
+          </div>
+
+          <div id="hero-media-frame" class="media-frame hero-media-frame">
+            <div class="editorial-placeholder editorial-placeholder--dark">
+              <div class="placeholder-top">
+                <span>MICCI PRODUCTOS</span>
+                <span>4:3 EDITORIAL</span>
+              </div>
+              <div class="placeholder-center">
+                <p class="placeholder-monogram">MICCI</p>
+                <p class="placeholder-subtitle">Espacio reservado para fotografía oficial de campaña</p>
+              </div>
+              <div class="placeholder-footer">
+                <span>Carga disponible desde el Panel CMS</span>
+                <span>Formato sugerido 1600×1200 px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 2: Catálogo Dinámico y Filtros -->
+      <section id="section-catalog" data-section="catalog" class="catalog-section" aria-labelledby="catalog-title">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <p class="editorial-eyebrow">Catálogo Oficial</p>
+              <h2 id="catalog-title" class="section-title">Colección MICCI</h2>
+            </div>
+            <p id="catalog-description" class="section-lead">
+              Selecciona cada pieza, añade tus iniciales de hasta 24 caracteres y arma tu pedido con transparencia total en cada detalle.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div id="category-filters" class="category-filters" role="group" aria-label="Filtrar por categoría"></div>
+
+            <div class="catalog-meta-bar">
+              <label for="catalog-search" class="sr-only">Buscar en la colección</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="catalog-search-input"
+                placeholder="Buscar pieza o categoría..."
+                autocomplete="off"
+              />
+              <span id="catalog-count" class="tabular" aria-live="polite">6 piezas</span>
+            </div>
+          </div>
+
+          <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Sección 3: Nuestra Historia / Atelier -->
+      <section id="section-atelier" data-section="atelier" class="atelier-section" aria-labelledby="atelier-title">
+        <div class="container atelier-grid">
+          <div id="atelier-media-frame" class="media-frame atelier-media-frame">
+            <div class="editorial-placeholder">
+              <div class="placeholder-top">
+                <span>PRODUCTO · PERSONALIZACIÓN</span>
+                <span>4:3 STUDIO</span>
+              </div>
+              <div class="placeholder-center">
+                <p class="placeholder-monogram">M · C</p>
+                <p class="placeholder-subtitle">Espacio reservado para fotografía oficial del producto</p>
+              </div>
+              <div class="placeholder-footer">
+                <span>Grabado térmico y láser</span>
+                <span>Editable desde el Panel CMS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="atelier-content">
+            <p id="atelier-eyebrow" class="editorial-eyebrow">Nuestra Historia · Productos</p>
+            <h2 id="atelier-title" class="section-title">
+              Personalización con grabado térmico y láser
+            </h2>
+            <p id="atelier-body" class="section-lead">
+              Cada artículo personalizable de MICCI se prepara bajo pedido en nuestro taller. Ofrecemos grabado térmico sobre piezas de marroquinería, grabado láser de alta precisión sobre superficies metálicas y empaque de presentación listo para obsequio.
+            </p>
+            <ul id="atelier-highlights" class="atelier-highlights">
+              <li>Grabado térmico de iniciales con tipografía limpia</li>
+              <li>Grabado láser de precisión en artículos metálicos</li>
+              <li>Empaque de presentación diseñado para conservar cada pieza</li>
+            </ul>
+            <div>
+              <button type="button" id="atelier-cta-btn" class="btn btn-primary">
+                Personalizar Ahora
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo-wrap">
+              <img
+                id="footer-logo-img"
+                src="/images/logo-micci.jpg"
+                alt="MICCI The Shop Empire"
+                class="brand-logo-img"
+                width="140"
+                height="44"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <p id="footer-tagline" class="footer-note">
+              Accesorios de viaje y personalización artesanal.
+            </p>
+            <p id="footer-business-info" class="footer-note">
+              Razón social, RNC y dirección comercial: PENDIENTE DE CONFIRMACIÓN
+            </p>
+            <p id="footer-contact-note" class="footer-note">
+              Canal de atención oficial: PENDIENTE DE CONFIRMACIÓN
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navegación</h3>
+            <ul class="footer-links">
+              <li><a href="#section-hero" class="footer-link-btn">Inicio</a></li>
+              <li><a href="#section-catalog" class="footer-link-btn">Colección</a></li>
+              <li><a href="#section-atelier" class="footer-link-btn">Productos</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Información y Políticas</h3>
+            <ul class="footer-links">
+              <li>
+                <button type="button" class="footer-link-btn" data-legal="privacy">
+                  Política de Privacidad
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-legal="terms">
+                  Términos y Condiciones
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-legal="shipping">
+                  Política de Envíos
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-legal="returns">
+                  Cambios y Devoluciones
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-legal="payments">
+                  Información de Pagos
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" id="open-cookie-prefs-btn">
+                  Preferencias de Cookies
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span id="footer-copyright">© 2026 MICCI The Shop Empire. Todos los derechos reservados.</span>
+          <span>Moneda oficial: <strong id="footer-currency-label" class="mono">DOP (RD$)</strong></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Carrito Off-Canvas y Checkout -->
+    <div id="cart-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <h2 id="cart-drawer-title" class="drawer-title">Tu Bolsa MICCI</h2>
+        <button
+          type="button"
+          id="close-cart-btn"
+          class="icon-close-btn"
+          aria-label="Cerrar bolsa de compras"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="cart-drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <!-- Modal Unificado de Cuenta ("Iniciar sesión" / "Mi cuenta") -->
+    <div
+      id="account-modal-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="account-modal-title"
+      hidden
+    >
+      <div class="modal-dialog account-modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p id="account-modal-eyebrow" class="editorial-eyebrow" style="margin-bottom: 4px">
+              Acceso MICCI
+            </p>
+            <h2 id="account-modal-title" class="modal-title">Iniciar sesión</h2>
+          </div>
+          <button
+            type="button"
+            id="close-account-modal-btn"
+            class="icon-close-btn"
+            aria-label="Cerrar ventana de cuenta"
+          >
+            ×
+          </button>
+        </div>
+        <div id="account-modal-alert" class="status-banner" role="alert" hidden></div>
+        <div id="account-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal Legal y Privacidad -->
+    <div
+      id="legal-modal-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legal-modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="legal-modal-title" class="modal-title">Información Legal</h2>
+          <button type="button" id="close-legal-modal-btn" class="icon-close-btn" aria-label="Cerrar ventana">
+            ×
+          </button>
+        </div>
+        <div id="legal-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Aviso Transparente de Cookies (sin patrones engañosos) -->
+    <div id="cookie-bar" class="cookie-bar" role="region" aria-label="Preferencias de cookies" hidden>
+      <div>
+        <strong>Preferencias de privacidad y cookies</strong>
+        <p class="field-help" style="margin-top: 4px">
+          Esta boutique utiliza únicamente almacenamiento técnico esencial para tu bolsa de compras y seguridad. No activamos analítica de terceros ni grabación de sesiones sin tu consentimiento.
+        </p>
+      </div>
+      <div class="cookie-bar-actions">
+        <button type="button" id="cookie-accept-essential" class="btn btn-primary btn-sm">
+          Aceptar esenciales
+        </button>
+        <button type="button" id="cookie-reject-optional" class="btn btn-secondary btn-sm">
+          Rechazar no esenciales
+        </button>
+        <button type="button" id="cookie-customize-btn" class="btn btn-secondary btn-sm">
+          Personalizar
+        </button>
+      </div>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

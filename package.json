@@ -1,0 +1,32 @@
+{
+  "name": "micci-the-shop-empire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build && tsc --noEmit",
+    "start": "NODE_ENV=production tsx server.ts",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/core.test.ts tests/security.test.ts tests/orders.test.ts tests/database.test.ts tests/api.test.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "leaflet": "^1.9.4",
+    "mongodb": "^6.15.0",
+    "nodemailer": "^11.1.0",
+    "tsx": "^4.19.3"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.7",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MICCI The Shop Empire",
+  "description": "Boutique de comercio electrónico de accesorios de viaje de lujo y personalización artesanal con panel administrativo, CMS versionado y backend seguro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

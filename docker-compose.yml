@@ -1,0 +1,71 @@
+# =============================================================================
+# MICCI The Shop Empire — Docker Compose (App + MongoDB 7 en Red Interna)
+# Proporciona variables reales en .env externo; no incluyas credenciales aquí.
+# =============================================================================
+
+services:
+  mongo:
+    image: mongo:7-jammy
+    container_name: micci-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Configura MONGO_ROOT_USER en .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Configura MONGO_ROOT_PASSWORD en .env}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-micci_empire}
+    volumes:
+      - micci-mongo-data:/data/db
+    networks:
+      - micci-net
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok' | grep 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: micci-shop-empire
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      APP_URL: ${APP_URL:?Configura APP_URL en .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      MONGO_URI: ${MONGO_URI:?Configura MONGO_URI con usuario de privilegios minimos en .env}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-micci_empire}
+      AUTH_SECRET: ${AUTH_SECRET:?Configura AUTH_SECRET (min 32 caracteres) en .env}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      UPLOAD_STORAGE_DRIVER: ${UPLOAD_STORAGE_DRIVER:-mongodb}
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-}
+      PAYMENT_CARD_PROVIDER: ${PAYMENT_CARD_PROVIDER:-unconfigured}
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - micci-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- \"http://127.0.0.1:${PORT:-3000}/api/health\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  micci-net:
+    driver: bridge
+
+volumes:
+  micci-mongo-data:
+    driver: local
